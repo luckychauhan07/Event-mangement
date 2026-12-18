@@ -49,7 +49,7 @@ jspm_packages/
 # Parcel / Next / Gatsby / Vite / CRA
 .cache/
 .next/
-public/
+/public/
 client/build/
 
 # VS Code

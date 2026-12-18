@@ -22,7 +22,7 @@ const UserLayout = () => {
 			<aside className="fixed left-0 top-0 z-40 h-screen w-64 border-r border-slate-200 bg-white p-6 shadow-sm">
 				<div className="flex items-center gap-3">
 					<img
-						src="/Gemini_Generated_Image_7ed77491ca1261d6.png"
+						src="/logo.png"
 						alt="EaseEvent logo"
 						className="h-10 w-10 rounded-full object-cover"
 					/>
