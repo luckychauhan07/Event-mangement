@@ -60,11 +60,13 @@ const Login = () => {
 		<div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100 flex flex-col">
 			{/* Header (same as signup) */}
 			<header className="bg-white/80 backdrop-blur border-b shadow-sm">
-				<div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-3">
+				<div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
 					<div className="flex items-center gap-3">
-						<div className="w-10 h-10 bg-blue-600 text-white font-bold flex items-center justify-center rounded-xl shadow">
-							EE
-						</div>
+						<img
+							src="/Gemini_Generated_Image_7ed77491ca1261d6.png"
+							alt="EaseEvent logo"
+							className="h-10 w-10 rounded-xl object-cover shadow"
+						/>
 						<div>
 							<div className="font-semibold text-slate-800">
 								Event Ease
@@ -77,7 +79,7 @@ const Login = () => {
 
 					<Link
 						to="/signup"
-						className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition shadow"
+						className="rounded-xl bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow transition hover:bg-blue-700 sm:px-4 sm:text-base"
 					>
 						Sign up
 					</Link>
@@ -85,11 +87,11 @@ const Login = () => {
 			</header>
 
 			{/* Main */}
-			<main className="flex-1 flex items-center justify-center px-6 py-12">
-				<div className="max-w-5xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-2">
+			<main className="flex flex-1 items-center justify-center px-4 py-6 sm:px-6 sm:py-10">
+				<div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2">
 					{/* LEFT SIDE (same style as signup) */}
-					<div className="p-10 bg-gradient-to-br from-blue-50 to-white">
-						<h2 className="text-4xl font-bold text-slate-900 mb-4">
+					<div className="bg-gradient-to-br from-blue-50 to-white p-6 sm:p-8 lg:p-10">
+						<h2 className="mb-4 text-3xl font-bold text-slate-900 sm:text-4xl">
 							Welcome back 👋
 						</h2>
 
@@ -98,7 +100,7 @@ const Login = () => {
 							stay updated with campus activities.
 						</p>
 
-						<div className="mt-10 bg-white border rounded-xl p-6 shadow-sm">
+						<div className="mt-6 rounded-xl border bg-white p-5 shadow-sm sm:mt-10 sm:p-6">
 							<h4 className="font-semibold text-slate-800 mb-4">
 								Why login?
 							</h4>
@@ -112,7 +114,7 @@ const Login = () => {
 						</div>
 					</div>
 					{/* RIGHT FORM */}
-					<div className="p-10">
+					<div className="p-6 sm:p-8 lg:p-10">
 						<h3 className="text-2xl font-bold text-slate-800 mb-6">
 							Sign In
 						</h3>
@@ -206,14 +208,6 @@ const Login = () => {
 								</Link>
 							</div>
 
-							<div className="text-center">
-								<Link
-									to="/forgot-password"
-									className="text-sm text-blue-600 font-semibold hover:underline"
-								>
-									Forgot password?
-								</Link>
-							</div>
 						</form>
 					</div>
 				</div>

@@ -21,9 +21,11 @@ const UserLayout = () => {
 			{/* Sidebar */}
 			<aside className="fixed left-0 top-0 z-40 h-screen w-64 border-r border-slate-200 bg-white p-6 shadow-sm">
 				<div className="flex items-center gap-3">
-					<div className="h-10 w-10 rounded-full bg-blue-600 text-white flex items-center justify-center text-lg font-semibold">
-						E
-					</div>
+					<img
+						src="/Gemini_Generated_Image_7ed77491ca1261d6.png"
+						alt="EaseEvent logo"
+						className="h-10 w-10 rounded-full object-cover"
+					/>
 					<h2 className="text-xl font-bold text-slate-800">EventEase</h2>
 				</div>
 

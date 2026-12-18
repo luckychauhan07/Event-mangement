@@ -1,4 +1,4 @@
-import { Bell, Compass, Menu, Search } from "lucide-react";
+import { Bell, Compass, LogOut, Menu, Search } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { logout } from "../../utils/auth";
 import { getStoredUser } from "../../utils/userAuth";
@@ -29,25 +29,28 @@ const UserHeader = ({ toggleSidebar }) => {
 	})();
 
 	return (
-		<header className="border-b border-slate-200 bg-white/90 px-6 py-4 backdrop-blur">
-			<div className="flex items-center justify-between gap-4">
-				<div className="flex items-center gap-4">
+		<header className="relative z-20 border-b border-slate-200 bg-white/95 px-3 py-3 backdrop-blur sm:px-5 sm:py-4 lg:px-6">
+			<div className="flex items-center justify-between gap-1 sm:gap-4">
+				<div className="flex min-w-0 items-center gap-2 sm:gap-4">
 					<button
 						onClick={toggleSidebar}
-						className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-slate-700 transition hover:bg-slate-100 lg:hidden"
+						className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-slate-700 transition hover:bg-slate-100 sm:p-2.5 lg:hidden"
+						aria-label="Open navigation"
 					>
 						<Menu size={20} />
 					</button>
 
-					<div className="flex items-center gap-3">
-						<div className="grid h-10 w-10 place-items-center rounded-2xl bg-linear-to-br from-blue-700 to-indigo-700 text-sm font-bold text-white shadow-sm">
-							EE
-						</div>
+					<div className="flex min-w-0 items-center gap-2 sm:gap-3">
+						<img
+							src="/Gemini_Generated_Image_7ed77491ca1261d6.png"
+							alt="EaseEvent logo"
+							className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-sm sm:h-10 sm:w-10"
+						/>
 						<div>
-							<p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">
+							<p className="hidden text-xs font-semibold uppercase tracking-[0.22em] text-slate-400 sm:block">
 								User Module
 							</p>
-							<p className="text-base font-semibold text-slate-900">
+							<p className="max-w-[22vw] truncate text-sm font-semibold text-slate-900 sm:max-w-none sm:text-base">
 								{pageLabel}
 							</p>
 						</div>
@@ -63,7 +66,7 @@ const UserHeader = ({ toggleSidebar }) => {
 					/>
 				</div>
 
-				<div className="flex items-center gap-3">
+				<div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
 					<Link
 						to="/user/events"
 						className="hidden rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-slate-700 transition hover:bg-slate-100 md:inline-flex"
@@ -80,8 +83,8 @@ const UserHeader = ({ toggleSidebar }) => {
 						<Bell size={18} />
 					</Link>
 
-					<div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2">
-						<div className="grid h-10 w-10 place-items-center rounded-full bg-linear-to-br from-blue-600 to-violet-700 text-sm font-semibold text-white">
+					<div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-1.5 sm:gap-3 sm:px-3 sm:py-2">
+						<div className="grid h-8 w-8 place-items-center rounded-full bg-linear-to-br from-blue-600 to-violet-700 text-xs font-semibold text-white sm:h-10 sm:w-10 sm:text-sm">
 							{initials}
 						</div>
 						<div className="hidden text-left sm:block">
@@ -94,9 +97,10 @@ const UserHeader = ({ toggleSidebar }) => {
 
 					<button
 						onClick={logout}
-						className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-600 transition hover:bg-rose-100"
+						className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-2.5 py-2 text-sm font-semibold text-rose-600 transition hover:bg-rose-100 sm:px-4"
 					>
-						Logout
+						<LogOut size={16} className="sm:hidden" />
+						<span className="hidden sm:inline">Logout</span>
 					</button>
 				</div>
 			</div>

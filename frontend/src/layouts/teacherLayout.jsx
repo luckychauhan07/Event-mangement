@@ -8,7 +8,7 @@ const TeacherLayout = () => {
 	const [sidebarOpen, setSidebarOpen] = useState(false);
 	return (
 		<>
-			<div className="h-screen bg-slate-100 flex flex-col overflow-hidden">
+			<div className="flex h-dvh flex-col overflow-hidden bg-slate-100">
 				<AdminHeader
 					toggleSidebar={() => setSidebarOpen(!sidebarOpen)}
 				/>
@@ -20,7 +20,7 @@ const TeacherLayout = () => {
 						closeSidebar={() => setSidebarOpen(false)}
 						role="Teacher"
 					/>
-					<main className="p-6 flex-1 min-h-0 overflow-y-auto">
+					<main className="min-h-0 min-w-0 flex-1 overflow-y-auto px-3 py-4 sm:px-5 lg:p-6">
 						<Outlet />
 					</main>
 				</div>

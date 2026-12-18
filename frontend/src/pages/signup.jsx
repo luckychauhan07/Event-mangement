@@ -22,9 +22,15 @@ const Register = () => {
 		setLoading(true);
 
 		try {
-			const response = await registerUser(form);
-			navigate("/verify", { state: { email: form.email } });
-			// navigate("/");
+			await registerUser(form);
+			navigate("/", {
+				state: {
+					message:
+						form.role === "teacher"
+							? "Registration successful. Your teacher account is pending admin approval."
+							: "Registration successful. You can now log in.",
+				},
+			});
 		} catch (err) {
 			console.error("Registration error:", err);
 			setError(
@@ -37,14 +43,16 @@ const Register = () => {
 	};
 
 	return (
-		<div className="min-h-screen bg-gradient from-slate-50 via-blue-50 to-slate-100 flex flex-col">
+		<div className="flex min-h-screen flex-col bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100">
 			{/* Topbar */}
 			<header className="bg-white/80 backdrop-blur border-b shadow-sm">
-				<div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-3">
+				<div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
 					<div className="flex items-center gap-3">
-						<div className="w-10 h-10 bg-blue-600 text-white font-bold flex items-center justify-center rounded-xl shadow">
-							EE
-						</div>
+						<img
+							src="/Gemini_Generated_Image_7ed77491ca1261d6.png"
+							alt="EaseEvent logo"
+							className="h-10 w-10 rounded-xl object-cover shadow"
+						/>
 						<div>
 							<div className="font-semibold text-slate-800">
 								Event Ease
@@ -57,18 +65,18 @@ const Register = () => {
 
 					<Link
 						to="/"
-						className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition shadow"
+						className="rounded-xl bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow transition hover:bg-blue-700 sm:px-4 sm:text-base"
 					>
 						Log in
 					</Link>
 				</div>
 			</header>
 			{/* Main */}
-			<main className="flex-1 flex items-center justify-center px-6 py-12">
-				<div className="max-w-6xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-2">
+			<main className="flex flex-1 items-center justify-center px-4 py-6 sm:px-6 sm:py-10">
+				<div className="grid w-full max-w-6xl overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2">
 					{/* LEFT SIDE */}
-					<div className="p-10 bg-gradient-to-br from-blue-50 to-white">
-						<h2 className="text-4xl font-bold text-slate-900 mb-4">
+					<div className="bg-linear-to-br from-blue-50 to-white p-6 sm:p-8 lg:p-10">
+						<h2 className="mb-4 text-3xl font-bold text-slate-900 sm:text-4xl">
 							Create your account 🚀
 						</h2>
 
@@ -78,7 +86,7 @@ const Register = () => {
 							while teacher accounts require admin approval.
 						</p>
 
-						<div className="mt-10 bg-white border rounded-xl p-6 shadow-sm">
+						<div className="mt-6 rounded-xl border bg-white p-5 shadow-sm sm:mt-10 sm:p-6">
 							<h4 className="font-semibold text-slate-800 mb-4">
 								Why join?
 							</h4>
@@ -92,7 +100,7 @@ const Register = () => {
 						</div>
 					</div>
 					{/* RIGHT FORM */}
-					<div className="p-10">
+					<div className="p-6 sm:p-8 lg:p-10">
 						<h3 className="text-2xl font-bold text-slate-800 mb-6">
 							Register
 						</h3>

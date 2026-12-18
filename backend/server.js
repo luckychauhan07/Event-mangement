@@ -1,7 +1,7 @@
 // Load environment variables FIRST
 const dotenv = require("dotenv");
 const path = require("path");
-dotenv.config({ path: path.resolve(__dirname, "../.env") }); // Load root .env when running from backend folder
+dotenv.config({ path: path.resolve(__dirname, ".env") });
 
 // EXTERNAL MODULES
 const express = require("express");

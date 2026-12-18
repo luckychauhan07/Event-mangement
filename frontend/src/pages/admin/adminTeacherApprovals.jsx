@@ -82,11 +82,11 @@ const AdminTeacherApprovals = () => {
 
 	return (
 		<>
-			<div className="p-6 md:p-8 bg-slate-50 min-h-full">
+			<div className="min-h-full bg-slate-50 p-3 sm:p-5 lg:p-8">
 				<div className="max-w-6xl mx-auto space-y-6">
 					<div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300">
 						<div>
-							<h2 className="text-3xl font-bold text-slate-900 tracking-tight">
+							<h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
 								Pending Teacher Requests
 							</h2>
 							<p className="text-slate-600 mt-1 text-sm">
@@ -103,8 +103,9 @@ const AdminTeacherApprovals = () => {
 						</button>
 					</div>
 
-					<div className="bg-white shadow-sm rounded-2xl border border-slate-200 overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-500">
-						<table className="w-full">
+					<div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-500">
+						<div className="overflow-x-auto">
+							<table className="w-full min-w-[680px]">
 							<thead className="border-b border-slate-200 bg-slate-100/80">
 								<tr className="text-left">
 									<th className="p-4 text-xs font-semibold uppercase tracking-wide text-slate-600">
@@ -200,7 +201,8 @@ const AdminTeacherApprovals = () => {
 									);
 								})}
 							</tbody>
-						</table>
+							</table>
+						</div>
 					</div>
 				</div>
 			</div>
