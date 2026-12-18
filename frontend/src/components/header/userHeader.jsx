@@ -22,8 +22,10 @@ const UserHeader = ({ toggleSidebar }) => {
 	const pageLabel = (() => {
 		if (location.pathname.includes("/events/")) return "Event Details";
 		if (location.pathname.includes("/events")) return "Events";
-		if (location.pathname.includes("/registrations")) return "Registrations";
-		if (location.pathname.includes("/notifications")) return "Notifications";
+		if (location.pathname.includes("/registrations"))
+			return "Registrations";
+		if (location.pathname.includes("/notifications"))
+			return "Notifications";
 		if (location.pathname.includes("/profile")) return "Profile";
 		return "Dashboard";
 	})();
@@ -42,7 +44,7 @@ const UserHeader = ({ toggleSidebar }) => {
 
 					<div className="flex min-w-0 items-center gap-2 sm:gap-3">
 						<img
-							src="/Gemini_Generated_Image_7ed77491ca1261d6.png"
+							src="/logo.png"
 							alt="EaseEvent logo"
 							className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-sm sm:h-10 sm:w-10"
 						/>
@@ -91,7 +93,9 @@ const UserHeader = ({ toggleSidebar }) => {
 							<p className="text-sm font-semibold text-slate-900">
 								{displayName}
 							</p>
-							<p className="text-xs text-slate-500">User Account</p>
+							<p className="text-xs text-slate-500">
+								User Account
+							</p>
 						</div>
 					</div>
 

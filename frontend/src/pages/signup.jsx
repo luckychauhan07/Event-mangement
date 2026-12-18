@@ -49,7 +49,7 @@ const Register = () => {
 				<div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
 					<div className="flex items-center gap-3">
 						<img
-							src="/Gemini_Generated_Image_7ed77491ca1261d6.png"
+							src="/logo.png"
 							alt="EaseEvent logo"
 							className="h-10 w-10 rounded-xl object-cover shadow"
 						/>

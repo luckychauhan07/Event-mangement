@@ -15,7 +15,7 @@ const AdminHeader = ({ toggleSidebar }) => {
 				</button>
 				<div className="flex min-w-0 items-center gap-2">
 					<img
-						src="/Gemini_Generated_Image_7ed77491ca1261d6.png"
+						src="/logo.png"
 						alt="EaseEvent logo"
 						className="h-9 w-9 shrink-0 rounded-lg object-cover shadow-sm sm:h-10 sm:w-10"
 					/>
