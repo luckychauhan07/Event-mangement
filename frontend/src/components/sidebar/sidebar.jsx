@@ -1,7 +1,8 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { X } from "lucide-react";
 
 const Sidebar = ({ sidebarOpen, closeSidebar, menu, role }) => {
+	const location = useLocation();
 	const navItem =
 		"flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-blue-100 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
 	return (
@@ -40,8 +41,9 @@ const Sidebar = ({ sidebarOpen, closeSidebar, menu, role }) => {
 							<NavLink
 								key={index}
 								to={item.path}
+								end={item.end}
 								className={({ isActive }) =>
-									`${navItem} ${isActive ? "bg-white/15 text-white shadow-sm" : ""}`
+									`${navItem} ${isActive || item.activePaths?.includes(location.pathname) ? "bg-white/15 text-white shadow-sm" : ""}`
 								}
 							>
 								{Icon ? <Icon size={18} className="shrink-0 opacity-80" /> : null}

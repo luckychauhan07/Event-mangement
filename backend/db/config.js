@@ -20,4 +20,6 @@ const pool = new Pool({
 	},
 });
 
-module.exports = pool;
+const { buildRoutedPool } = require("./routedPool");
+
+module.exports = buildRoutedPool(pool, process.env.DEMO_DATABASE_URL);

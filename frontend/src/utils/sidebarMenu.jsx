@@ -14,6 +14,7 @@ export const adminMenu = [
 		title: "🏠 Dashboard",
 		key: "dashboard",
 		path: "/admin",
+		end: true,
 		icon: LayoutDashboard,
 	},
 	{
@@ -59,6 +60,7 @@ export const teacherMenu = [
 		title: "🏠 Dashboard",
 		key: "dashboard",
 		path: "/teacher",
+		end: true,
 		icon: LayoutDashboard,
 	},
 	{
@@ -104,6 +106,8 @@ export const userMenu = [
 		title: "🏠 Dashboard",
 		key: "dashboard",
 		path: "/user",
+		end: true,
+		activePaths: ["/user/dashboard"],
 		icon: LayoutDashboard,
 	},
 	{
@@ -137,6 +141,8 @@ export const studentMenu = [
 		title: "Dashboard",
 		key: "dashboard",
 		path: "/student",
+		end: true,
+		activePaths: ["/student/dashboard"],
 		icon: LayoutDashboard,
 	},
 	{

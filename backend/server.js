@@ -14,6 +14,7 @@ const adminRoutes = require("./routes/adminRoutes");
 const userRoutes = require("./routes/userRoutes"); // Import user routes
 const userEventRoutes = require("./routes/userEventRoutes"); // Import user event routes
 const notificationRouter = require("./routes/notificationRoutes"); // Added for notifications
+const healthRouter = require("./routes/healthRoutes");
 
 const PORT = process.env.PORT || 3000;
 
@@ -56,6 +57,7 @@ app.use((req, res, next) => {
 });
 
 // --- API ROUTES ---
+app.use("/health", healthRouter);
 app.use("/admin", adminRoutes);
 app.use("/event", eventRouter);
 app.use("/auth", authRouter);
