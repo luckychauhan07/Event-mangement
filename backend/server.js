@@ -19,25 +19,41 @@ const healthRouter = require("./routes/healthRoutes");
 const PORT = process.env.PORT || 3000;
 
 const app = express();
-const allowedOrigins = [
-	"http://localhost:5173",
+const normalizeOrigin = (value) => {
+	try {
+		return new URL(value.trim()).origin;
+	} catch {
+		return null;
+	}
+};
+
+// FRONTEND_URLS accepts a comma-separated list, which supports production,
+// custom-domain, and preview origins without allowing every website.
+const configuredOrigins = [
 	process.env.FRONTEND_URL,
-].filter(Boolean);
+	...(process.env.FRONTEND_URLS || "").split(","),
+].map((value) => normalizeOrigin(value || "")).filter(Boolean);
+
+const allowedOrigins = new Set([
+	"http://localhost:5173",
+	"https://easeevent-frontend-two.vercel.app",
+	...configuredOrigins,
+]);
+
+app.use((req, res, next) => {
+	const origin = req.get("Origin");
+	if (!origin || allowedOrigins.has(normalizeOrigin(origin))) {
+		return next();
+	}
+
+	console.warn(`Blocked request from unconfigured origin: ${origin}`);
+	return res.status(403).json({ message: "Origin not allowed" });
+});
 
 app.use(
 	cors({
 		origin: (origin, callback) => {
-			// Allow requests without an Origin header
-			// (useful for Postman/server-to-server requests)
-			if (!origin) {
-				return callback(null, true);
-			}
-
-			if (allowedOrigins.includes(origin)) {
-				return callback(null, true);
-			}
-
-			return callback(new Error("Not allowed by CORS"));
+			return callback(null, !origin || allowedOrigins.has(normalizeOrigin(origin)));
 		},
 		credentials: true,
 	}),

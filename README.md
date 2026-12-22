@@ -333,10 +333,17 @@ expected by the frontend application.
 For example:
 
 ```env
-VITE_API_URL=https://event-mangement-backend-kwq8.onrender.com
+VITE_API_BASE_URL=https://event-mangement-backend-kwq8.onrender.com
 ```
 
 Do not expose private backend secrets in frontend environment variables.
+
+For the Render backend, set `FRONTEND_URL` to the production Vercel origin,
+without a path (for example, `https://easeevent-frontend-two.vercel.app`). If
+you need to allow multiple frontend origins, set `FRONTEND_URLS` to a
+comma-separated list of origins. Redeploy the backend after changing these
+environment variables. The backend also allows the production origin listed
+below and `http://localhost:5173` for local development.
 
 ## 💻 Local Development
 

@@ -96,9 +96,13 @@ const AudienceStep = forwardRef(({ eventData, setEventData }, ref) => {
 
 	const courseOptions = [
 		{ label: "B.Tech", value: "btech" },
+		{ label: "B.Pharm", value: "bpharm" },
+		{ label: "D.Pharm", value: "dpharm" },
+		{ label: "B.Sc Agriculture", value: "bsc-agr" },
 		{ label: "M.Tech", value: "mtech" },
 		{ label: "MBA", value: "mba" },
 		{ label: "BCA", value: "bca" },
+		{ label: "B.Com", value: "bcom" },
 	];
 
 	const departmentOptions = [
